@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BCPS Result 2025</title>
+
+<style>
+body{font-family:Arial;background:#f2f2f2}
+.box{
+  max-width:800px;
+  margin:20px auto;
+  border:3px solid red;
+  background:#fff;
+  padding:15px;
+}
+h1{margin:5px 0}
+input,button{
+  padding:10px;
+  margin:6px 0;
+  width:100%;
+}
+button{
+  background:#0d6efd;
+  color:#fff;
+  border:none;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:10px;
+}
+table,th,td{
+  border:1px solid #000;
+}
+th,td{
+  padding:6px;
+  text-align:center;
+}
+@media print{
+  input,button{display:none}
+  body{background:#fff}
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <center>
+    <h1>BRIGHT CAREER PUBLIC SCHOOL</h1>
+    <b>SHRAWASTI (U.P.)</b><br>
+    <b>KOTWALI BHINGA</b><br>
+    <b>HALF YEARLY EXAMINATION – 2025 RESULT</b>
+  </center>
+
+  <input id="roll" placeholder="Enter Roll No (BCPS1)">
+  <input id="dob" placeholder="dd/mm/yyyy">
+
+  <button onclick="getResult()">Search</button>
+  <button onclick="window.print()">Print</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+function getResult(){
+
+  var roll = document.getElementById("roll").value;
+  var dob  = document.getElementById("dob").value;
+
+  fetch("PASTE_NEW_APPS_SCRIPT_URL_HERE?roll="+roll+"&dob="+dob)
+  .then(res => res.json())
+  .then(d => {
+
+    if(d.status === "success"){
+      document.getElementById("result").innerHTML = `
+      <p><b>Name:</b> ${d.name} &nbsp; | &nbsp; <b>Class:</b> ${d.class}</p>
+
+      <table>
+        <tr><th>Subject</th><th>Marks</th></tr>
+        <tr><td>Hindi</td><td>${d.hindi}</td></tr>
+        <tr><td>English</td><td>${d.english}</td></tr>
+        <tr><td>Maths</td><td>${d.maths}</td></tr>
+        <tr><td>Science</td><td>${d.science}</td></tr>
+        <tr><td>SST</td><td>${d.sst}</td></tr>
+        <tr><td>GK</td><td>${d.gk}</td></tr>
+        <tr><td>Art</td><td>${d.art}</td></tr>
+        <tr><td>Moral</td><td>${d.moral}</td></tr>
+        <tr><td>PT</td><td>${d.pt}</td></tr>
+        <tr><th>Total</th><th>${d.total}</th></tr>
+        <tr><th>Result</th><th>${d.result}</th></tr>
+      </table>
+      `;
+    } else {
+      document.getElementById("result").innerHTML =
+        "<b>Result not found</b>";
+    }
+  });
+}
+</script>
+
+</body>
+</html>
